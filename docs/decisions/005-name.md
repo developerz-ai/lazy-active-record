@@ -10,7 +10,7 @@ The name must say what it does, be free on RubyGems, and be safe to use. On 2026
 
 ## Decision
 
-Repository `lazy-active-record`, gem `lazy_active_record`, module `LazyActiveRecord`. Version 0.0.1 reserves the name: it loads, says it is a placeholder, and changes nothing. We state that the project is independent of Rails.
+Repository `lazy-active-record`, gem `lazy_active_record`, module `LazyActiveRecord`. The 0.0.x placeholder reserves the name: it loads, says it is a placeholder, and changes nothing. We state that the project is independent of Rails.
 
 ## Alternatives considered
 
