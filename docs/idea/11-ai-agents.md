@@ -14,7 +14,7 @@ An agent reads files. It does not see the query log, the row counts or the produ
 | `if row.items.any?` then `row.items.each` | two queries per row | fixed |
 | `Model.all.select { … }`, `.map(&:id)` | loads the table to filter or read one column | columns shrink; the rest is reported |
 | `row.items.find_by(code: other.code)` | the argument changes every row | reported, with the rewrite |
-| `rows.each { \|r\| r.update!(…) }` | one write per row | reported, with the bulk form |
+| `rows.each { it.update!(…) }` | one write per row | reported, with the bulk form |
 | HTTP or LLM call inside the loop | not a query | out of scope |
 
 Most of these stop mattering. That is the best help for an agent: **naive code is fast enough.**

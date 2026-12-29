@@ -9,10 +9,10 @@ A **cohort** is a set of records the code will probably treat alike. It is the u
 | One query's result | `Author.all.to_a` | all gems |
 | A batch's result | all books of 50 authors: **one** cohort of 500, not 50 of 10 | all gems |
 | Children of a JOIN | `eager_load(:books)` | Goldiloader, ar_lazy_preload |
-| Records found one by one at one line | `ids.map { \|id\| Author.find(id) }` | nobody |
+| Records found one by one at one line | `ids.map { Author.find(it) }` | nobody |
 | Records from a cache | `Rails.cache.fetch { authors }` | Goldiloader, by an explicit helper |
 | Slices of `find_each` | each 1,000 is a cohort | all gems |
-| Plain values from `pluck` / `ids` | `ids.each { \|id\| Author.find(id) }` | nobody |
+| Plain values from `pluck` / `ids` | `ids.each { Author.find(it) }` | nobody |
 
 The last row is the strongest version of an idea worth naming.
 
