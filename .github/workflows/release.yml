@@ -1,0 +1,107 @@
+name: Release
+
+# Merging a version bump is the release. When lib/lazy_active_record/version.rb changes on main and
+# that version is not on RubyGems yet: build, try the built gem, publish through Trusted Publishing
+# (OIDC, no API key stored anywhere), then tag LAST, so a tag always has a gem behind it.
+# Never tag or `gem push` by hand.
+#
+# Trusted publisher on rubygems.org: repository developerz-ai/lazy-active-record, workflow
+# release.yml, environment release. A brand-new gem must name its owning account in the token
+# exchange: the repo variable RUBYGEMS_OWNER_ID, the ID shown on rubygems.org's Pending Trusted
+# Publishers page (not the public profile id). Unused once the gem exists.
+on:
+  push:
+    branches: [main]
+    paths: ['lib/lazy_active_record/version.rb']
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Is VERSION unpublished?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      due: ${{ steps.v.outputs.due }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: v
+        run: |
+          set -euo pipefail
+          version=$(ruby -e 'require "./lib/lazy_active_record/version"; print LazyActiveRecord::VERSION')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          code=$(curl -sS -o /dev/null -w '%{http_code}' "https://rubygems.org/api/v2/rubygems/lazy_active_record/versions/${version}.json")
+          case "$code" in
+            200) echo "lazy_active_record $version is already on RubyGems: nothing to release"; echo "due=false" >> "$GITHUB_OUTPUT" ;;
+            404) echo "due=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::RubyGems answered HTTP $code: cannot tell whether $version is published"; exit 1 ;;
+          esac
+
+  publish:
+    name: Publish v${{ needs.version.outputs.version }}
+    needs: version
+    if: needs.version.outputs.due == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build, install and load the gem
+        run: |
+          set -euo pipefail
+          gem build lazy_active_record.gemspec
+          export GEM_HOME="$RUNNER_TEMP/gems" GEM_PATH="$RUNNER_TEMP/gems"
+          gem install --local --no-document "lazy_active_record-${VERSION}.gem"
+          cd "$RUNNER_TEMP"
+          [ "$(ruby -e 'require "lazy_active_record"; print LazyActiveRecord::VERSION' 2>/dev/null)" = "$VERSION" ]
+
+      # OIDC token → short-lived RubyGems API key. Done by hand because the rubygems/* actions
+      # have no `owner` input, which RubyGems requires when trusted publishing creates a new gem.
+      - name: Trusted publishing credentials
+        env:
+          OWNER_ID: ${{ vars.RUBYGEMS_OWNER_ID }}
+        run: |
+          set -euo pipefail
+          jwt=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=rubygems.org" | jq -r .value)
+          body=$(jq -cn --arg jwt "$jwt" --arg owner "$OWNER_ID" \
+            'if $owner == "" then {jwt: $jwt} else {jwt: $jwt, owner: $owner} end')
+          # Never print the response: on success it carries the API key.
+          resp=$(curl -sS -w '\n%{http_code}' -H 'Content-Type: application/json' -d "$body" \
+            https://rubygems.org/api/v1/oidc/trusted_publisher/exchange_token)
+          code=$(tail -n1 <<<"$resp"); json=$(sed '$d' <<<"$resp")
+          key=$(jq -r '.rubygems_api_key // empty' <<<"$json" 2>/dev/null || true)
+          [ -n "$key" ] && echo "::add-mask::$key"
+          if [ -z "$key" ] || [ "${code:0:1}" != 2 ]; then
+            echo "::error::token exchange failed (HTTP $code): $(jq -r '.error // "no error field"' <<<"$json" 2>/dev/null)"
+            exit 1
+          fi
+          echo "GEM_HOST_API_KEY=$key" >> "$GITHUB_ENV"
+
+      - name: gem push
+        run: gem push "lazy_active_record-${VERSION}.gem"
+
+      - name: Tag + GitHub release (last)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${VERSION}"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "release $tag exists"; exit 0; fi
+          gh release create "$tag" --target "$GITHUB_SHA" --title "lazy_active_record $tag" --generate-notes "lazy_active_record-${VERSION}.gem"
