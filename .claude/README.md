@@ -1,6 +1,6 @@
 # .claude/
 
-Markdown only. No hooks and no settings: there is no code to guard yet.
+Markdown only. No hooks and no settings: there is no feature code to guard yet.
 
 | Path | Use it to |
 |---|---|

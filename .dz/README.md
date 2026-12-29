@@ -16,4 +16,4 @@ Configuration for the developerz.ai maintainer agent. The platform owns the layo
 | Review of pull requests | on | on |
 | Coding handoff | **off** (`handoff.mode: none`) | `fleet` |
 | Auto-merge | **off**: no check exists to gate it | on, with the CI check in `required_checks` |
-| Releases | none | a judged weekly `release-due` checkup |
+| Releases | `release.yml` publishes a version bump merged by a person | a judged weekly `release-due` checkup |

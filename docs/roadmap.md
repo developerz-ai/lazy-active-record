@@ -19,4 +19,4 @@ M1 alone already replaces the existing gems, minus their bugs.
 
 ## Next step
 
-Settle [open question 1](idea/16-open-questions.md) (the name), then plan M0 with `/planx`.
+The name is [settled](decisions/005-name.md). Plan M0 with `/planx`.

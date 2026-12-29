@@ -6,7 +6,7 @@ Guidance for agents in this repository. Keep it under 12,000 characters. `AGENTS
 
 **Lazy Active Record**: autopilot for Active Record. One gem, on by default, that batches every N+1 it can and stops loading what nobody reads. A redo of [jit_preloader](https://github.com/clio/jit_preloader), much wider.
 
-**Stage: idea.** This repository is Markdown plus the maintainer policy in `.dz/`. No gem, no `lib/`, no tests, no CI, no release. Do not scaffold code, add scripts or publish anything until a human starts [M0](docs/roadmap.md).
+**Stage: idea.** This repository is Markdown, the maintainer policy in `.dz/`, and a placeholder gem that reserves the name ([005](docs/decisions/005-name.md)). No feature code, no tests. Do not add any until a human starts [M0](docs/roadmap.md).
 
 **AI-first** ([004](docs/decisions/004-ai-first.md)): you are the pilot. Decide, write the decision down, and prove it. Ask a person only for what is on the [closed list](docs/idea/15-ai-first.md#what-stays-with-people).
 
@@ -44,7 +44,7 @@ All four hold at once. A proposal that breaks one is rejected, not softened.
 
 ## Commands
 
-Nothing to build. Two checks, both skills:
+Two checks, both skills:
 
 | Task | Do |
 |---|---|
@@ -85,7 +85,7 @@ An agent would write these wrongly without being told.
 - **Clean redo.** Never copy code from jit_preloader, Goldiloader or any other gem. Describe behaviour, link the source.
 - **Fair to others.** Say what a gem does well first. Report a bug with the code that shows it.
 - **The spike is evidence, not a base.** It never grows into the gem.
-- Never publish a gem, tag a release or reserve a name. A human does that.
+- **Never `gem push` or tag by hand.** A merged bump of `lib/lazy_active_record/version.rb` is the release: `.github/workflows/release.yml` publishes through OIDC and tags last. No bump before M1 without a human asking.
 - Never `--no-verify`, never force-push to `main`, never `git add -A`.
 - Accepted decisions bind. To change one, write a new record that supersedes it.
 

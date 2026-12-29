@@ -4,7 +4,7 @@
 
 ## Stack
 
-Markdown only, idea stage. No gem, no tests, no CI. The check is the script in `.claude/skills/check-docs/SKILL.md`: silent and exit 0 when it passes.
+Markdown and a placeholder gem, idea stage. No feature code, no tests. The check is the script in `.claude/skills/check-docs/SKILL.md`: silent and exit 0 when it passes.
 
 ## Reject
 
@@ -29,7 +29,11 @@ Markdown only, idea stage. No gem, no tests, no CI. The check is the script in `
 - A new trick with no row in `docs/idea/14-tricks.md`.
 - An accepted decision edited in place instead of superseded.
 - Text repeated from another page instead of linked; two topics in one page; `TODO` or an empty section.
-- Gem code, scripts or workflows before M0.
+- Gem code, scripts or workflows before M0, beyond the placeholder and `release.yml`.
+
+**Release**
+- A change to `lib/lazy_active_record/version.rb` nobody asked for: merging it publishes.
+- A stored RubyGems key, or `id-token: write` on any job but `publish`.
 
 ## Never flag
 

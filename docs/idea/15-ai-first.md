@@ -49,8 +49,8 @@ A red gate is fixed at its cause. It is never a reason to ask a person to wave i
 | Bug report | write the differential case first, then the fix | the case fails before and passes after |
 | Differential fuzzing, nightly | shrink a failure, open an issue with the program | reproduction is a test |
 | New Rails feature that overlaps (such as `limits_per_record`) | use theirs, delete ours | less code |
-| Release due | changelog, version bump, publish | installed and booted from RubyGems |
+| Release due | changelog, then merge a bump of `lib/lazy_active_record/version.rb`: `release.yml` publishes through OIDC and tags last | installed and booted from RubyGems |
 
 ## What stays with people
 
-Ideas and direction, and a short closed list: starting M0, the name, access only an owner can grant (RubyGems, organisation secrets), spending money, security reports, licence questions, breaking changes, and anything that weakens [decision 002](../decisions/002-results-never-change.md). Everything else is the agent's to decide, and it writes the decision down.
+Ideas and direction, and a short closed list: starting M0, access only an owner can grant (RubyGems, organisation secrets), spending money, security reports, licence questions, breaking changes, and anything that weakens [decision 002](../decisions/002-results-never-change.md). Everything else is the agent's to decide, and it writes the decision down.

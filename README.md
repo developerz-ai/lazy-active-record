@@ -4,7 +4,7 @@
 
 > ## ⚠️ Status: idea stage
 >
-> There is no gem yet. This repository holds the design, the research and the measurements behind it. Everything under "How it will feel" is a target.
+> The gem is a placeholder that reserves the name and does nothing. This repository holds the design, the research and the measurements behind it. Everything under "How it will feel" is a target.
 
 ## How it will feel
 
@@ -65,7 +65,7 @@ All 41 are on [one page](docs/idea/14-tricks.md). Many come from elsewhere: Gold
 - **[Docs site](https://developerz-ai.github.io/lazy-active-record/)**, or [docs/](docs/README.md) here
 - [Seed](docs/idea/00-seed.md): the pitch and the four pillars
 - [Roadmap](docs/roadmap.md): proof first, then features
-- [Open questions](docs/idea/16-open-questions.md): the name, old Rails versions, and more
+- [Open questions](docs/idea/16-open-questions.md): old Rails versions, column pruning, and more
 
 ## Taking part
 
@@ -75,7 +75,7 @@ This is an [AI-first project](docs/idea/15-ai-first.md): agents from [developerz
 
 ## Credits
 
-The starting point is [clio/jit_preloader](https://github.com/clio/jit_preloader) by Kyle d'Oliveira and contributors. This is an independent redo, not a fork, and is not affiliated with Clio or the Rails project.
+The starting point is [clio/jit_preloader](https://github.com/clio/jit_preloader) by Kyle d'Oliveira and contributors. This is an independent redo, not a fork, and is not affiliated with, or endorsed by, Clio, Rails or the Rails Foundation.
 
 ## License
 

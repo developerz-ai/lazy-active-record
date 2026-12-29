@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://developerz.ai/schemas/maintainer.v1.json
 # developerz.ai maintainer policy: developerz-ai/lazy-active-record
 #
-# IDEA STAGE: Markdown only, no gem, no CI. The agent triages, answers and reviews. It does not
+# IDEA STAGE: Markdown and a placeholder gem, no test CI. The agent triages, answers and reviews. It does not
 # write code or merge until M0 (docs/roadmap.md). What changes then: .dz/README.md.
 version: 1
 
@@ -10,7 +10,7 @@ tone:
   language: en
 
 triage:
-  # No gem to reproduce against. A useful issue here is a query shape or a counterexample.
+  # Nothing to reproduce against: the gem is a placeholder. A useful issue here is a query shape or a counterexample.
   ask_for_repro: false
   required_fields: []
   qualify_into: [bug, feature, dupe, question, docs]
@@ -21,7 +21,7 @@ triage:
     - "An opt-in of any kind: enabling blocks, relation methods, model lists, feature flags or observe-only defaults (docs/decisions/001)"
     - "A trick that can return something plain Rails would not, even as a documented edge case (docs/decisions/002)"
     - "Treating hand-written includes, preload or eager_load as orders to load now (docs/decisions/003)"
-    - "Gem code, scripts or CI before M0 is started by a human (docs/roadmap.md)"
+    - "Gem code, scripts or CI beyond the placeholder and release.yml before M0 is started by a human (docs/roadmap.md)"
     - "Code copied from jit_preloader, Goldiloader or any other gem"
     - "A speed claim without a dated, reproducible time measurement"
     - "Names of private apps, clients, hosts or people in a public file"
@@ -47,7 +47,7 @@ review:
   approval: false
 
 release:
-  # The schema default is release-please. There is nothing to release.
+  # The schema default is release-please. .github/workflows/release.yml publishes on a version bump.
   manager: none
   channels: []
 

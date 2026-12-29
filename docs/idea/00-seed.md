@@ -48,7 +48,7 @@ All four must stay true.
 
 ## Status
 
-Idea stage. No gem, no code, no release. A throwaway [spike](../research/spike.md) shows the hooks exist and the [probe](../research/coverage-probe.md) shows the size of the gap.
+Idea stage. The gem is a [placeholder](../decisions/005-name.md) that reserves the name and does nothing. A throwaway [spike](../research/spike.md) shows the hooks exist and the [probe](../research/coverage-probe.md) shows the size of the gap.
 
 ## Read in this order
 
