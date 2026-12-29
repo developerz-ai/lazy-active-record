@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://developerz.ai/schemas/maintainer.v1.json
+# developerz.ai maintainer policy: developerz-ai/lazy-active-record
+#
+# IDEA STAGE: Markdown only, no gem, no CI. The agent triages, answers and reviews. It does not
+# write code or merge until M0 (docs/roadmap.md). What changes then: .dz/README.md.
+version: 1
+
+tone:
+  voice: friendly
+  language: en
+
+triage:
+  # No gem to reproduce against. A useful issue here is a query shape or a counterexample.
+  ask_for_repro: false
+  required_fields: []
+  qualify_into: [bug, feature, dupe, question, docs]
+  stale_after_days: 60
+  stale_action: comment_then_close
+  # From CLAUDE.md: pillars and hard rules.
+  non_goals:
+    - "An opt-in of any kind: enabling blocks, relation methods, model lists, feature flags or observe-only defaults (docs/decisions/001)"
+    - "A trick that can return something plain Rails would not, even as a documented edge case (docs/decisions/002)"
+    - "Treating hand-written includes, preload or eager_load as orders to load now (docs/decisions/003)"
+    - "Gem code, scripts or CI before M0 is started by a human (docs/roadmap.md)"
+    - "Code copied from jit_preloader, Goldiloader or any other gem"
+    - "A speed claim without a dated, reproducible time measurement"
+    - "Names of private apps, clients, hosts or people in a public file"
+    - "A new query DSL, an identity map, or an API-compatible jit_preloader shim"
+
+handoff:
+  mode: none # `fleet` at M0
+  ask_reporter_first: false
+
+pr:
+  wait_for_other_bots: []
+  # Off while no CI check exists: a merge would stand on the review alone.
+  auto_merge: false
+  require_review: true
+  close_awaiting_author_after_days: 21
+
+review:
+  enabled: true
+  force: true
+  depth: inline
+  profile: chill
+  request_changes: true
+  approval: false
+
+release:
+  # The schema default is release-please. There is nothing to release.
+  manager: none
+  channels: []
+
+escalate:
+  # On top of the platform's own asks (security, license, CLA).
+  ask_before_acting: [breaking_change]
+
+schedules:
+  - name: improve
+    days: [mon]
+    weeks_of_month: [1]
+    hours_utc: [8]
+    brief_file: .dz/schedules/improve.md
+
+branches:
+  close_inactive_after_days: 60
+
+# Off: nothing here can be broken in the way these look for.
+scout:
+  survey: "off"
+devops:
+  watch: "off"
+care:
+  docs_drift: "off"
