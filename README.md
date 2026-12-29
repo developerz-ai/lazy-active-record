@@ -71,7 +71,7 @@ All 41 are on [one page](docs/idea/14-tricks.md). Many come from elsewhere: Gold
 
 The most useful thing now is a query shape we missed, or a case where batching would change an answer. Open an issue with the smallest code that shows it.
 
-The gem will be [AI-maintained](docs/idea/15-maintenance.md) by [developerz.ai](https://developerz.ai), like [Wurk](https://github.com/developerz-ai/wurk) and [fast_rspec](https://github.com/developerz-ai/fast_rspec).
+This is an [AI-first project](docs/idea/15-ai-first.md): agents from [developerz.ai](https://developerz.ai) will build, review, release and maintain it behind machine gates, like [Wurk](https://github.com/developerz-ai/wurk) and [fast_rspec](https://github.com/developerz-ai/fast_rspec).
 
 ## Credits
 

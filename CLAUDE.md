@@ -8,6 +8,8 @@ Guidance for agents in this repository. Keep it under 12,000 characters. `AGENTS
 
 **Stage: idea.** This repository is Markdown plus the maintainer policy in `.dz/`. No gem, no `lib/`, no tests, no CI, no release. Do not scaffold code, add scripts or publish anything until a human starts [M0](docs/roadmap.md).
 
+**AI-first** ([004](docs/decisions/004-ai-first.md)): you are the pilot. Decide, write the decision down, and prove it. Ask a person only for what is on the [closed list](docs/idea/15-ai-first.md#what-stays-with-people).
+
 ## Response rules
 
 - Act. No preamble. Lead with the answer.

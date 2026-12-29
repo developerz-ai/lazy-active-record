@@ -27,7 +27,7 @@ Lazy Active Record is an idea, written down before any code. Start with the [see
 | [12-legacy-apps](idea/12-legacy-apps.md) | adding it to an old app |
 | [13-testing](idea/13-testing.md) | proof, with fast_rspec |
 | [14-tricks](idea/14-tricks.md) | all 41 tricks on one page |
-| [15-maintenance](idea/15-maintenance.md) | kept alive by AI |
+| [15-ai-first](idea/15-ai-first.md) | built, maintained and used by agents |
 | [16-open-questions](idea/16-open-questions.md) | not decided yet |
 
 ## 🔬 Research

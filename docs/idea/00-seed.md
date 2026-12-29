@@ -25,6 +25,8 @@ All four must stay true.
 3. **Hand-written eager loading is a hint, not an order.** Old `includes` / `preload` / `eager_load` stop mattering: harmless when wrong, unneeded when missing. → [decision 003](../decisions/003-eager-loading-is-a-hint.md)
 4. **It learns.** The second run of a page is smarter than the first, with no profile files to manage.
 
+**The project itself is AI-first**: built, released and maintained by agents, behind machine gates → [decision 004](../decisions/004-ai-first.md).
+
 ## What "fix every N+1" means here
 
 | Class | Goal |
@@ -66,5 +68,5 @@ Idea stage. No gem, no code, no release. A throwaway [spike](../research/spike.m
 | [12-legacy-apps](12-legacy-apps.md) | adding it to an old app |
 | [13-testing](13-testing.md) | proof, with fast_rspec |
 | [14-tricks](14-tricks.md) | every trick on one page |
-| [15-maintenance](15-maintenance.md) | how AI keeps it alive |
+| [15-ai-first](15-ai-first.md) | who builds it, what gates it, what people keep |
 | [16-open-questions](16-open-questions.md) | what is not decided |
